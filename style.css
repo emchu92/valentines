@@ -1,0 +1,158 @@
+/* General Layout */
+body {
+    background-color: #ffebee; /* Soft pink background */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+    margin: 0;
+    font-family: 'Arial', sans-serif;
+    overflow: hidden; /* Prevents scrollbars during animations */
+}
+
+/* Valentine Card Styling */
+.card {
+    background: #fffafa; /* Off-white ish */
+    padding: 40px;
+    border-radius: 20px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+    text-align: center;
+    position: relative;
+    z-index: 100; /* Stays above the garden */
+    opacity: 0;
+    transform: translateY(20px);
+    /* Appears after the garden has finished growing */
+    animation: cardEntry 1s ease-out 5.5s forwards; 
+}
+
+@keyframes cardEntry {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h1 { 
+    color: #d32f2f; 
+    margin-bottom: 10px;
+}
+
+.heart {
+    font-size: 50px;
+    margin: 20px 0;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+/* Buttons */
+.button-container {
+    margin-top: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 40px;
+    min-height: 100px;
+}
+
+#yesBtn {
+    background-color: #ff4081;
+    color: white;
+    padding: 15px 30px;
+    border-radius: 12px;
+    font-size: 1.2rem;
+    font-weight: bold;
+    cursor: pointer;
+    border: none;
+    transition: transform 0.2s ease;
+    z-index: 101;
+}
+
+#noBtn {
+    background-color: #9e9e9e;
+    color: white;
+    padding: 10px 20px;
+    border-radius: 8px;
+    border: none;
+    cursor: pointer;
+    z-index: 1000; /* Increased this to be way higher than YesBtn */
+    position: relative; /* Starts relative, JS will change it to fixed */
+    transition: transform 0.2s ease; 
+}
+
+/* Garden Stems */
+.stem {
+    position: fixed;
+    bottom: -10px;
+    border-left: 5px solid #5cb85c;
+    border-top-left-radius: 100%;
+    clip-path: inset(100% 0 0 0);
+    animation: curveGrow 5s ease-out forwards;
+    z-index: -1;
+}
+
+@keyframes curveGrow {
+    from { clip-path: inset(100% 0 0 0); }
+    to { clip-path: inset(0% 0 0 0); }
+}
+
+.stem.curve-right {
+    border-left: none;
+    border-right: 5px solid #5cb85c;
+    border-top-left-radius: 0;
+    border-top-right-radius: 100%;
+}
+
+/* Flowers (Yellow Centers) */
+.yellow-ball {
+    position: fixed;
+    width: 12px;
+    height: 12px;
+    background-color: #ffeb3b;
+    border-radius: 50%;
+    z-index: 10; /* Keeps center in front of petals */
+    margin-left: -6px; 
+    margin-bottom: -6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transform: scale(0);
+    animation: pop 0.4s ease-out forwards;
+}
+
+/* Petals */
+.petal-container {
+    z-index: 1;
+    transform: scale(0);
+    animation: pop 0.4s ease-out forwards;
+}
+
+.petal {
+    position: absolute;
+    width: 10px;
+    height: 18px;
+    border-radius: 50%;
+    transform-origin: bottom center;
+    bottom: 0px; 
+    transform: rotate(var(--rotation)) scale(0);
+    animation: petalGrow 0.5s ease-out forwards;
+    z-index: -1;
+}
+
+@keyframes pop {
+    to { transform: scale(var(--size)); }
+}
+
+@keyframes petalGrow {
+    to { transform: rotate(var(--rotation)) scale(1); }
+}
+
+/* Fireworks Particles */
+.firework {
+    z-index: 1000;
+    pointer-events: none;
+}
